@@ -104,7 +104,7 @@ Responda APENAS com um JSON valido, sem markdown e sem texto extra, neste format
 }}
 """
 
-    modelos_tentativa = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
+    modelos_tentativa = ["gemini-3.5-flash-lite", "gemini-2.5-flash"]
     ultimo_erro = None
     for nome_modelo in modelos_tentativa:
         try:
