@@ -1,6 +1,7 @@
 {
   "temas_usados": [
-    "Sindroma da Cabeca Explodindo"
+    "Sindroma da Cabeca Explodindo",
+    "Sindroma de Cotard"
   ],
   "publicacoes": [
     {
@@ -9,6 +10,18 @@
       "subtema": "Efeito psicológico bizarro",
       "tema": "Sindroma da Cabeca Explodindo",
       "titulo": "O barulho que so existe na sua cabeca!",
+      "status": {
+        "youtube": "pulado (sem credenciais YouTube)",
+        "facebook": "pulado (sem credenciais Facebook)",
+        "tiktok": "pulado (sem credencial TikTok)"
+      }
+    },
+    {
+      "data_utc": "2026-12-02T17:38:02.863826+00:00",
+      "dia_modelo": 1,
+      "subtema": "Efeito psicológico bizarro",
+      "tema": "Sindroma de Cotard",
+      "titulo": "O distúrbio de quem acha que está morto!",
       "status": {
         "youtube": "pulado (sem credenciais YouTube)",
         "facebook": "pulado (sem credenciais Facebook)",
