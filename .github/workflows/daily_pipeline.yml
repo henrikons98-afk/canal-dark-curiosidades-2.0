@@ -1,0 +1,53 @@
+name: Canal Dark Autonomo 24-7
+
+on:
+  schedule:
+    # Roda todo dia às 15:00 UTC (12:00 Horário de Brasília)
+    - cron: '0 15 * * *'
+  workflow_dispatch: # Permite rodar manualmente com 1 clique para testar
+
+permissions:
+  contents: write # Necessário para salvar o histórico e pesos atualizados no repo
+
+jobs:
+  produzir-e-postar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar FFmpeg e fontes para legenda
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-liberation
+
+      - name: Instalar dependências Python gratuitas
+        run: |
+          pip install --upgrade pip
+          pip install google-genai edge-tts requests pillow google-api-python-client google-auth-oauthlib
+
+      - name: Executar Pipeline Completo (Avaliação -> Criação -> Postagem)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+        run: python main.py
+
+      - name: Salvar Memória e Pesos Atualizados (Efeito Bola de Neve)
+        run: |
+          git config --local user.email "bot@canaldark.local"
+          git config --local user.name "Agente Canal Dark"
+          git add data/historico.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto: ciclo diario concluido e memoria atualizada" && git push)
