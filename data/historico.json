@@ -2,7 +2,8 @@
   "temas_usados": [
     "Sindroma da Cabeca Explodindo",
     "Sindroma de Cotard",
-    "Síndrome da Mão Alheia"
+    "Síndrome da Mão Alheia",
+    "Síndrome de Capgras"
   ],
   "publicacoes": [
     {
@@ -35,6 +36,18 @@
       "subtema": "Efeito psicológico bizarro",
       "tema": "Síndrome da Mão Alheia",
       "titulo": "A mão que tenta te matar!",
+      "status": {
+        "youtube": "pulado (sem credenciais YouTube)",
+        "facebook": "pulado (sem credenciais Facebook)",
+        "tiktok": "pulado (sem credencial TikTok)"
+      }
+    },
+    {
+      "data_utc": "2026-12-02T20:00:25.117947+00:00",
+      "dia_modelo": 1,
+      "subtema": "Efeito psicológico bizarro",
+      "tema": "Síndrome de Capgras",
+      "titulo": "E se sua família fosse trocada por cópias?",
       "status": {
         "youtube": "pulado (sem credenciais YouTube)",
         "facebook": "pulado (sem credenciais Facebook)",
