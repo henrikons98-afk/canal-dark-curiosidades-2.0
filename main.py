@@ -72,6 +72,24 @@ def escolher_modelo(modelos_data: dict) -> tuple[int, dict]:
     return idx_real, escolhido
 
 
+def _candidatos_gemini(client: genai.Client) -> list[str]:
+    base = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-3.8-flash",
+    ]
+    try:
+        descobertos = []
+        for m in client.models.list():
+            nome = getattr(m, "name", "") or ""
+            nome_limpo = nome.replace("models/", "").strip()
+            if "gemini" in nome_limpo and "flash" in nome_limpo and nome_limpo not in base:
+                descobertos.append(nome_limpo)
+        return base + descobertos[:3]
+    except Exception:
+        return base
+
+
 def avaliar_e_gerar_roteiro(modelo_dia: dict, historico_data: dict) -> dict:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -115,7 +133,7 @@ Responda APENAS com um JSON valido, sem markdown e sem texto extra, neste format
 }}
 """
 
-    modelos_tentativa = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+    modelos_tentativa = _candidatos_gemini(client)
     ultimo_erro = None
 
     for nome_modelo in modelos_tentativa:
