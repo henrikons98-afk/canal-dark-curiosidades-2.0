@@ -1,1 +1,19 @@
-{"temas_usados": [], "publicacoes": []}
+{
+  "temas_usados": [
+    "Sindroma da Cabeca Explodindo"
+  ],
+  "publicacoes": [
+    {
+      "data_utc": "2026-12-02T17:01:09.551136+00:00",
+      "dia_modelo": 1,
+      "subtema": "Efeito psicológico bizarro",
+      "tema": "Sindroma da Cabeca Explodindo",
+      "titulo": "O barulho que so existe na sua cabeca!",
+      "status": {
+        "youtube": "pulado (sem credenciais YouTube)",
+        "facebook": "pulado (sem credenciais Facebook)",
+        "tiktok": "pulado (sem credencial TikTok)"
+      }
+    }
+  ]
+}
