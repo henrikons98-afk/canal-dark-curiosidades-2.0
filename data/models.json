@@ -1,0 +1,38 @@
+{
+  "config": {
+    "ultimo_dia_executado": 0,
+    "media_views_canal": 0
+  },
+  "modelos": [
+    {"dia": 1, "bloco": "Corpo Humano", "subtema": "Efeito psicológico bizarro", "estrutura": "Pergunta chocante + explicação científica + reviravolta", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 2, "bloco": "Corpo Humano", "subtema": "Mecanismo oculto do cérebro", "estrutura": "Mito comum + verdade neurológica + exemplo real", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 3, "bloco": "Corpo Humano", "subtema": "Curiosidade sobre o sono e sonhos", "estrutura": "Sintoma comum + o que acontece no corpo + alerta final", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 4, "bloco": "Corpo Humano", "subtema": "Reflexo humano inexplicável", "estrutura": "Ação automática + origem evolutiva + teste rápido", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 5, "bloco": "Corpo Humano", "subtema": "Ilusão sensorial", "estrutura": "Desafio visual/auditivo + falha do cérebro + conclusão", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 6, "bloco": "Corpo Humano", "subtema": "Limite extremo de sobrevivência", "estrutura": "Número extremo + caso real + como o corpo reage", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 7, "bloco": "Espaço e Ciência", "subtema": "Planeta impossível", "estrutura": "Comparação com a Terra + clima extremo + distância", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 8, "bloco": "Espaço e Ciência", "subtema": "Fenômeno cósmico raro", "estrutura": "O que aconteceria se fosse perto da Terra + escala real", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 9, "bloco": "Espaço e Ciência", "subtema": "Experimento científico maluco", "estrutura": "Objetivo absurdo + resultado inesperado + impacto hoje", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 10, "bloco": "Espaço e Ciência", "subtema": "Escala do universo", "estrutura": "Do micro ao macro + comparação cotidiana + impacto mental", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 11, "bloco": "Espaço e Ciência", "subtema": "Paradoxo físico", "estrutura": "Afirmação impossível + prova lógica + conclusão", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 12, "bloco": "Espaço e Ciência", "subtema": "Descoberta científica recente", "estrutura": "O que achávamos antes + o que descobriram + o que muda", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 13, "bloco": "História Oculta", "subtema": "Invenção antiga avançada", "estrutura": "Objeto fora de época + como funcionava + mistério", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 14, "bloco": "História Oculta", "subtema": "Mistério histórico resolvido", "estrutura": "Lenda antiga + pista encontrada + verdade revelada", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 15, "bloco": "História Oculta", "subtema": "Costume bizarro do passado", "estrutura": "Prática chocante + motivo da época + por que acabou", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 16, "bloco": "História Oculta", "subtema": "Coincidência histórica absurda", "estrutura": "Fato A + Fato B separado por séculos + conexão", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 17, "bloco": "História Oculta", "subtema": "Cidade perdida ou submersa", "estrutura": "Localização + auge + desaparecimento repentino", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 18, "bloco": "História Oculta", "subtema": "Erro que mudou o mundo", "estrutura": "Falha boba + consequência gigante + legado atual", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 19, "bloco": "Natureza Extrema", "subtema": "Animal com habilidade sobrenatural", "estrutura": "Superpoder biológico + como usa + por que é imbatível", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 20, "bloco": "Natureza Extrema", "subtema": "Lugar mais perigoso da Terra", "estrutura": "Nome e local + o que mata lá + quem já foi", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 21, "bloco": "Natureza Extrema", "subtema": "Criatura das profundezas", "estrutura": "Profundidade extrema + aparência bizarra + adaptação", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 22, "bloco": "Natureza Extrema", "subtema": "Planta mortal ou enganadora", "estrutura": "Aparência inofensiva + armadilha + efeito real", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 23, "bloco": "Natureza Extrema", "subtema": "Fenômeno climático raro", "estrutura": "Onde ocorre + visual surreal + explicação física", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 24, "bloco": "Natureza Extrema", "subtema": "Camuflagem perfeita na natureza", "estrutura": "Desafio de visualização + revelação + tática de caça", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 25, "bloco": "Cotidiano e Tech", "subtema": "Objeto comum com função secreta", "estrutura": "Detalhe ignorado + para que serve + utilidade prática", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 26, "bloco": "Cotidiano e Tech", "subtema": "Origem inesperada de produto famoso", "estrutura": "Para que foi criado + fracasso inicial + sucesso atual", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 27, "bloco": "Cotidiano e Tech", "subtema": "Falha tecnológica histórica", "estrutura": "O bug ou erro + prejuízo causado + lição aprendida", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 28, "bloco": "Cotidiano e Tech", "subtema": "Curiosidade sobre o oceano profundo", "estrutura": "Fato desconhecido + comparação de tamanho + mistério", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 29, "bloco": "Cotidiano e Tech", "subtema": "Recorde mundial absurdo", "estrutura": "O recorde + como foi batido + por que ninguém superou", "peso": 1.0, "gancho_vencedor": ""},
+    {"dia": 30, "bloco": "Especial Mensal", "subtema": "Compilado 3 fatos rápidos em 45 segundos", "estrutura": "Fato 1 rápido + Fato 2 mais forte + Fato 3 chocante", "peso": 1.0, "gancho_vencedor": ""}
+  ]
+}
