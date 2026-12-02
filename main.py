@@ -560,3 +560,81 @@ def main() -> None:
 if __name__ == "__main__":
     main()
     print("VERSAO_TESTE_ATUAL")
+def main() -> None:
+    print("VERSAO_TESTE_ATUAL", flush=True)
+    WORK_DIR.mkdir(parents=True, exist_ok=True)
+    modelos_data = carregar_json(MODELOS_PATH, {"config": {"ultimo_dia_executado": 0}, "modelos": []})
+    historico_data = carregar_json(HISTORICO_PATH, {"temas_usados": [], "publicacoes": []})
+
+    idx_modelo, modelo_dia = escolher_modelo(modelos_data)
+    roteiro = avaliar_e_gerar_roteiro(modelo_dia, historico_data)
+
+    audio_path = WORK_DIR / "narracao.mp3"
+    srt_path = WORK_DIR / "legendas.srt"
+    midia_path = WORK_DIR / "base_midia.mp4"
+    thumb_base_path = WORK_DIR / "thumb_base.jpg"
+    thumb_final_path = WORK_DIR / "thumbnail.jpg"
+    video_final_path = WORK_DIR / "video_final.mp4"
+
+    asyncio.run(gerar_voz_e_legendas(roteiro["roteiro_narracao"], audio_path, srt_path))
+    tipo_midia = baixar_midia_visual(
+        roteiro.get("termo_pexels", "curiosity"),
+        roteiro.get("prompt_imagem", "mysterious science curiosity"),
+        midia_path,
+        thumb_base_path,
+    )
+    montar_video_e_thumb(
+        tipo_midia=tipo_midia,
+        midia_path=midia_path,
+        audio_path=audio_path,
+        srt_path=srt_path,
+        thumb_base_path=thumb_base_path,
+        texto_thumb=roteiro.get("texto_thumb", "FATO REAL"),
+        video_final_path=video_final_path,
+        thumb_final_path=thumb_final_path,
+    )
+
+    titulo = roteiro.get("titulo_curto", roteiro.get("tema", "Curiosidade do Dia"))
+    descricao = roteiro.get("descricao", "")
+
+    status_yt = publicar_youtube(video_final_path, titulo, descricao)
+    status_fb = publicar_facebook(video_final_path, titulo, descricao)
+    status_tt = publicar_tiktok(video_final_path, titulo)
+
+    if modelos_data.get("modelos") and idx_modelo < len(modelos_data["modelos"]):
+        peso_atual = float(modelos_data["modelos"][idx_modelo].get("peso", 1.0))
+        ajuste = max(-0.2, min(0.3, float(roteiro.get("ajuste_peso_modelo", 0.0))))
+        modelos_data["modelos"][idx_modelo]["peso"] = round(max(0.3, peso_atual + ajuste), 2)
+        if roteiro.get("gancho_usado"):
+            modelos_data["modelos"][idx_modelo]["gancho_vencedor"] = roteiro["gancho_usado"]
+    modelos_data.setdefault("config", {})
+    modelos_data["config"]["ultimo_dia_executado"] = int(modelo_dia.get("dia", idx_modelo + 1))
+
+    historico_data.setdefault("temas_usados", [])
+    historico_data.setdefault("publicacoes", [])
+
+    tema = str(roteiro.get("tema", "")).strip()
+    if tema and tema not in historico_data["temas_usados"]:
+        historico_data["temas_usados"].append(tema)
+
+    historico_data["publicacoes"].append(
+        {
+            "data_utc": datetime.now(timezone.utc).isoformat(),
+            "dia_modelo": modelo_dia.get("dia"),
+            "subtema": modelo_dia.get("subtema"),
+            "tema": tema,
+            "titulo": titulo,
+            "status": {"youtube": status_yt, "facebook": status_fb, "tiktok": status_tt},
+        }
+    )
+
+    salvar_json(MODELOS_PATH, modelos_data)
+    salvar_json(HISTORICO_PATH, historico_data)
+
+    print("YouTube:", status_yt)
+    print("Facebook:", status_fb)
+    print("TikTok:", status_tt)
+
+
+if __name__ == "__main__":
+    main()
