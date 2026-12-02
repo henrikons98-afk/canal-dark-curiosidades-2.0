@@ -31,8 +31,12 @@ if not os.path.exists(FONT_PATH):
 def carregar_json(caminho: Path, padrao: dict) -> dict:
     if not caminho.exists():
         return padrao
-    with open(caminho, "r", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(caminho, "r", encoding="utf-8") as f:
+            dados = json.load(f)
+            return dados if isinstance(dados, dict) else padrao
+    except Exception:
+        return padrao
 
 
 def salvar_json(caminho: Path, dados: dict) -> None:
@@ -44,7 +48,14 @@ def salvar_json(caminho: Path, dados: dict) -> None:
 def escolher_modelo(modelos_data: dict) -> tuple[int, dict]:
     modelos = modelos_data.get("modelos", [])
     if not modelos:
-        raise ValueError("Nenhum modelo encontrado em data/models.json")
+        return 0, {
+            "dia": 1,
+            "subtema": "Curiosidades cientificas e historicas",
+            "bloco": "Geral",
+            "estrutura": "Gancho rapido -> Fato central -> Fechamento",
+            "gancho_vencedor": "",
+            "peso": 1.0,
+        }
 
     ultimo_idx = int(modelos_data.get("config", {}).get("ultimo_dia_executado", 0))
     candidatos = sorted(
@@ -104,8 +115,9 @@ Responda APENAS com um JSON valido, sem markdown e sem texto extra, neste format
 }}
 """
 
-    modelos_tentativa = ["gemini-3.5-flash-lite"]
+    modelos_tentativa = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
     ultimo_erro = None
+
     for nome_modelo in modelos_tentativa:
         try:
             resp = client.models.generate_content(
@@ -118,7 +130,19 @@ Responda APENAS com um JSON valido, sem markdown e sem texto extra, neste format
             )
             texto = (resp.text or "").strip()
             texto = re.sub(r"^```json\s*|\s*```$", "", texto, flags=re.IGNORECASE).strip()
-            return json.loads(texto)
+            dados = json.loads(texto)
+            if not isinstance(dados, dict) or not dados.get("roteiro_narracao"):
+                raise ValueError("JSON retornado sem roteiro_narracao valido.")
+
+            dados.setdefault("tema", "Curiosidade verificada")
+            dados.setdefault("gancho_usado", "Voce sabia que este detalhe passa despercebido?")
+            dados.setdefault("titulo_curto", str(dados["tema"])[:65])
+            dados.setdefault("descricao", f"{dados['tema']}\n\n#curiosidades #shorts #fatos #ciencia #historia")
+            dados.setdefault("termo_pexels", "mysterious nature night")
+            dados.setdefault("prompt_imagem", "dark cinematic macro scene, dramatic lighting")
+            dados.setdefault("texto_thumb", "FATO REAL")
+            dados.setdefault("ajuste_peso_modelo", 0.0)
+            return dados
         except Exception as e:
             ultimo_erro = e
 
@@ -209,6 +233,8 @@ def baixar_midia_visual(
                 "lavfi",
                 "-i",
                 "color=c=0x10141d:s=1080x1920:d=5",
+                "-frames:v",
+                "1",
                 str(thumb_base_path),
             ],
             check=True,
@@ -262,7 +288,17 @@ def montar_video_e_thumb(
 ) -> None:
     duracao = obter_duracao_audio(audio_path)
 
-    texto_t = escapar_drawtext(texto_thumb.upper() or "CURIOSIDADE")
+    texto_t = escapar_drawtext(str(texto_thumb or "CURIOSIDADE").upper())
+    drawtext_filter = (
+        "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+        "drawbox=x=0:y=1350:w=1080:h=360:color=black@0.72:t=fill"
+    )
+    if os.path.exists(FONT_PATH) and texto_t:
+        drawtext_filter += (
+            f",drawtext=fontfile='{FONT_PATH}':text='{texto_t}':fontcolor=yellow:"
+            "fontsize=74:x=(w-text_w)/2:y=1490"
+        )
+
     subprocess.run(
         [
             "ffmpeg",
@@ -270,12 +306,7 @@ def montar_video_e_thumb(
             "-i",
             str(thumb_base_path),
             "-vf",
-            (
-                "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
-                "drawbox=x=0:y=1350:w=1080:h=360:color=black@0.72:t=fill,"
-                f"drawtext=fontfile='{FONT_PATH}':text='{texto_t}':fontcolor=yellow:"
-                "fontsize=74:x=(w-text_w)/2:y=1490"
-            ),
+            drawtext_filter,
             "-frames:v",
             "1",
             str(thumb_final_path),
@@ -285,16 +316,15 @@ def montar_video_e_thumb(
         stderr=subprocess.DEVNULL,
     )
 
-    if tipo_midia == "video":
+    filtro_video = (
+        "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1[v0];"
+        f"[v0]loop=loop=-1:size=300:start=0,trim=duration={duracao},setpts=PTS-STARTPTS[vout]"
+    )
+    if tipo_midia == "video" and srt_path.exists() and srt_path.stat().st_size > 0:
         filtro_video = (
             "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1[v0];"
             f"[v0]loop=loop=-1:size=300:start=0,trim=duration={duracao},setpts=PTS-STARTPTS[v1];"
             f"[v1]subtitles={srt_path}:force_style='FontName=DejaVu Sans,FontSize=20,PrimaryColour=&H0000FFFF,OutlineColour=&H00000000,BorderStyle=3,Outline=2,Alignment=2,MarginV=140'[vout]"
-        )
-    else:
-        filtro_video = (
-            "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1[v0];"
-            f"[v0]loop=loop=-1:size=300:start=0,trim=duration={duracao},setpts=PTS-STARTPTS[vout]"
         )
 
     subprocess.run(
@@ -474,14 +504,19 @@ def main() -> None:
     status_fb = publicar_facebook(video_final_path, titulo, descricao)
     status_tt = publicar_tiktok(video_final_path, titulo)
 
-    peso_atual = float(modelos_data["modelos"][idx_modelo].get("peso", 1.0))
-    ajuste = max(-0.2, min(0.3, float(roteiro.get("ajuste_peso_modelo", 0.0))))
-    modelos_data["modelos"][idx_modelo]["peso"] = round(max(0.3, peso_atual + ajuste), 2)
-    if roteiro.get("gancho_usado"):
-        modelos_data["modelos"][idx_modelo]["gancho_vencedor"] = roteiro["gancho_usado"]
+    if modelos_data.get("modelos") and idx_modelo < len(modelos_data["modelos"]):
+        peso_atual = float(modelos_data["modelos"][idx_modelo].get("peso", 1.0))
+        ajuste = max(-0.2, min(0.3, float(roteiro.get("ajuste_peso_modelo", 0.0))))
+        modelos_data["modelos"][idx_modelo]["peso"] = round(max(0.3, peso_atual + ajuste), 2)
+        if roteiro.get("gancho_usado"):
+            modelos_data["modelos"][idx_modelo]["gancho_vencedor"] = roteiro["gancho_usado"]
+    modelos_data.setdefault("config", {})
     modelos_data["config"]["ultimo_dia_executado"] = int(modelo_dia.get("dia", idx_modelo + 1))
 
-    tema = roteiro.get("tema", "").strip()
+    historico_data.setdefault("temas_usados", [])
+    historico_data.setdefault("publicacoes", [])
+
+    tema = str(roteiro.get("tema", "")).strip()
     if tema and tema not in historico_data["temas_usados"]:
         historico_data["temas_usados"].append(tema)
 
