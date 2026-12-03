@@ -9,7 +9,8 @@
     "Síndrome de Jerusalém",
     "Clinofobia",
     "Síndrome de Stendhal",
-    "Alucinação Musical e Palinacusia"
+    "Alucinação Musical e Palinacusia",
+    "Prosopagnosia"
   ],
   "publicacoes": [
     {
@@ -126,6 +127,18 @@
       "subtema": "Efeito psicológico bizarro",
       "tema": "Alucinação Musical e Palinacusia",
       "titulo": "A música na sua cabeça que nunca desliga!",
+      "status": {
+        "youtube": "pulado (sem credenciais YouTube)",
+        "facebook": "pulado (sem credenciais Facebook)",
+        "tiktok": "pulado (sem credencial TikTok)"
+      }
+    },
+    {
+      "data_utc": "2026-12-03T13:04:42.266439+00:00",
+      "dia_modelo": 1,
+      "subtema": "Efeito psicológico bizarro",
+      "tema": "Prosopagnosia",
+      "titulo": "O distúrbio de quem não reconhece o próprio rosto!",
       "status": {
         "youtube": "pulado (sem credenciais YouTube)",
         "facebook": "pulado (sem credenciais Facebook)",
