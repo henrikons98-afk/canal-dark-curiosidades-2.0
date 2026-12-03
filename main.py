@@ -338,7 +338,7 @@ def montar_video_e_thumb(
         "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1[v0];"
         f"[v0]loop=loop=-1:size=300:start=0,trim=duration={duracao},setpts=PTS-STARTPTS[vout]"
     )
-    if tipo_midia == "video" and srt_path.exists() and srt_path.stat().st_size > 0:
+    if if srt_path.exists() and srt_path.stat().st_size > 0:
         filtro_video = (
             "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1[v0];"
             f"[v0]loop=loop=-1:size=300:start=0,trim=duration={duracao},setpts=PTS-STARTPTS[v1];"
