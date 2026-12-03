@@ -46,7 +46,7 @@ jobs:
         run: |
           echo "YT_ID=${#YT_CLIENT_ID} YT_SEC=${#YT_CLIENT_SECRET} YT_REF=${#YT_REFRESH_TOKEN}"
           python main.py
-          
+
       - name: Salvar Memória e Pesos Atualizados (Efeito Bola de Neve)
         run: |
           git config --local user.email "bot@canaldark.local"
