@@ -8,7 +8,8 @@
     "Amnésia Global Transitória",
     "Síndrome de Jerusalém",
     "Clinofobia",
-    "Síndrome de Stendhal"
+    "Síndrome de Stendhal",
+    "Alucinação Musical e Palinacusia"
   ],
   "publicacoes": [
     {
@@ -113,6 +114,18 @@
       "subtema": "Efeito psicológico bizarro",
       "tema": "Síndrome de Stendhal",
       "titulo": "A arte que faz seu cérebro entrar em colapso!",
+      "status": {
+        "youtube": "pulado (sem credenciais YouTube)",
+        "facebook": "pulado (sem credenciais Facebook)",
+        "tiktok": "pulado (sem credencial TikTok)"
+      }
+    },
+    {
+      "data_utc": "2026-12-03T12:59:41.212333+00:00",
+      "dia_modelo": 1,
+      "subtema": "Efeito psicológico bizarro",
+      "tema": "Alucinação Musical e Palinacusia",
+      "titulo": "A música na sua cabeça que nunca desliga!",
       "status": {
         "youtube": "pulado (sem credenciais YouTube)",
         "facebook": "pulado (sem credenciais Facebook)",
