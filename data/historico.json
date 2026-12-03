@@ -7,7 +7,8 @@
     "Apometria Espontânea e Paralisia do Sono com Alucinações",
     "Amnésia Global Transitória",
     "Síndrome de Jerusalém",
-    "Clinofobia"
+    "Clinofobia",
+    "Síndrome de Stendhal"
   ],
   "publicacoes": [
     {
@@ -100,6 +101,18 @@
       "subtema": "Efeito psicológico bizarro",
       "tema": "Clinofobia",
       "titulo": "O pavor inexplicável de ir dormir!",
+      "status": {
+        "youtube": "pulado (sem credenciais YouTube)",
+        "facebook": "pulado (sem credenciais Facebook)",
+        "tiktok": "pulado (sem credencial TikTok)"
+      }
+    },
+    {
+      "data_utc": "2026-12-03T12:46:35.452907+00:00",
+      "dia_modelo": 1,
+      "subtema": "Efeito psicológico bizarro",
+      "tema": "Síndrome de Stendhal",
+      "titulo": "A arte que faz seu cérebro entrar em colapso!",
       "status": {
         "youtube": "pulado (sem credenciais YouTube)",
         "facebook": "pulado (sem credenciais Facebook)",
