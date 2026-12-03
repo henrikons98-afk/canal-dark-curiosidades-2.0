@@ -11,7 +11,8 @@
     "Síndrome de Stendhal",
     "Alucinação Musical e Palinacusia",
     "Prosopagnosia",
-    "Autofobia ou Monofobia"
+    "Autofobia ou Monofobia",
+    "Síndrome de Ekbom ou Delicão de Parasitas"
   ],
   "publicacoes": [
     {
@@ -154,6 +155,18 @@
       "titulo": "O pavor extremo de ficar sozinho!",
       "status": {
         "youtube": "ok (id=PSKA45GWTgk)",
+        "facebook": "pulado (sem credenciais Facebook)",
+        "tiktok": "pulado (sem credencial TikTok)"
+      }
+    },
+    {
+      "data_utc": "2026-12-03T15:11:16.880031+00:00",
+      "dia_modelo": 1,
+      "subtema": "Efeito psicológico bizarro",
+      "tema": "Síndrome de Ekbom ou Delicão de Parasitas",
+      "titulo": "O terror de sentir insetos sob a pele!",
+      "status": {
+        "youtube": "ok (id=IK7ExN2rsVI)",
         "facebook": "pulado (sem credenciais Facebook)",
         "tiktok": "pulado (sem credencial TikTok)"
       }
