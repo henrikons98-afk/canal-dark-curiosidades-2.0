@@ -314,3 +314,8 @@ def gerar_video_cenas_sincronizadas(
         ok = _baixar_imagem_pollinations(prompt_cena, img_cena, seed=seed_base + (i * 37))
 
         if not ok:
+            # Se ja baixou alguma cena anterior, reaproveita antes de cair na cor solida
+            if i > 0 and (WORK_DIR / f"cena_{i - 1}.jpg").exists():
+                img_cena.write_bytes((WORK_DIR / f"cena_{i - 1}.jpg").read_bytes())
+            else:
+                _criar_imagem_contingencia(img_cena, i)
